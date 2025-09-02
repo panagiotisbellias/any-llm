@@ -1,0 +1,45 @@
+📋 Prerequisites
+
+Steps to Configure Provider Environment Variables
+    1. Create a .env File: In the root directory of your FastAPI backend project, create a file named .env.
+    2. Set Provider and Credentials: Add the following environment variables to the .env file, replacing the placeholders with your actual provider details
+        PROVIDER: Specify the name of the model provider you intend to use (e.g., OpenAI, Anthropic, etc.).
+        PROVIDER_API_KEY: Enter the API key or token provided by the model provider.
+    3. Load Environment Variables in FastAPI: Ensure that your FastAPI application loads the environment variables from the .env file. You can do this by using the python-dotenv package.
+        Install python-dotenv (pip install python-dotenv)
+        Load Variables in Your FastAPI Application:
+        from dotenv import load_dotenv
+        import os
+
+        load_dotenv()
+
+        provider = os.getenv('PROVIDER')
+        api_key = os.getenv('PROVIDER_API_KEY')
+
+        # Use these variables to configure your provider
+    4. Configure the Provider in Your Application: Use the loaded environment variables to configure the model provider in your application. The exact implementation will depend on the specific provider and how your application interacts with it.
+        For example, if you're using OpenAI's GPT model, you might configure the provider as follows:
+        import openai
+
+        openai.api_key = api_key
+
+        # Now you can use OpenAI's API
+        Refer to the documentation of your chosen provider for specific integration details.
+    Additional Notes
+        Security: Ensure that your .env file is not included in version control (e.g., by adding it to your .gitignore file) to protect your API keys.
+        Multiple Providers: If your application supports multiple providers, you can extend the .env file to include additional provider configurations and load them accordingly.
+        Provider Documentation: Always refer to the official documentation of the model provider for the most accurate and up-to-date information on setting up and using their API.
+
+Python v3
+1. Install python3-venv package
+    sudo apt update
+    // TODO Install somehow uv and write down the steps to be included in the pull request when done
+2. Provider environment variables
+    // TODO Setup
+3. Run the server (wait uv installation)
+4. npm install                  stuck
+
+- Python 3.11 or newer  ✅      $ python3                   Python 3.12.3
+- API_KEYS to access to whichever LLM you choose to use. ?
+
+pip install any-llm-sdk[all]    pending
